@@ -1,7 +1,9 @@
 Pokérole – Move Dex & Wild
-by Joberl · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
+by Shiraori Askiras · Foundry VTT V13–V14 · Pokérole system 0.6.8+ · English / German
 
 A searchable move dex and a wild Pokémon generator.
+
+Support my work: https://ko-fi.com/shiraori_askiras
 
 INSTALL
 Paste this manifest URL into Foundry (Add-on Modules → Install Module):
