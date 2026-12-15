@@ -1,0 +1,153 @@
+<div class="ad-layout">
+
+  <aside class="ad-filters" aria-label="{{localize 'ATTACKENDEX.Filters'}}">
+    <div class="ad-search">
+      <i class="fa-solid fa-magnifying-glass" inert></i>
+      <input type="search" name="text" value="{{filters.text}}" autocomplete="off"
+             placeholder="{{localize 'ATTACKENDEX.SearchPlaceholder'}}"
+             aria-label="{{localize 'ATTACKENDEX.SearchPlaceholder'}}">
+    </div>
+    <label class="ad-check">
+      <input type="checkbox" name="searchEffect" {{checked filters.searchEffect}}>
+      {{localize "ATTACKENDEX.SearchEffect"}}
+    </label>
+
+    <fieldset>
+      <legend>{{localize "ATTACKENDEX.Column.type"}}</legend>
+      <div class="ad-chips ad-type-chips {{#if typesActive}}has-active{{/if}}">
+        {{#each types}}
+        <button type="button" class="ad-chip ad-type-chip {{cls}} {{#if active}}active{{/if}}"
+                data-action="toggleType" data-value="{{key}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
+          <img src="{{icon}}" alt="" inert><span>{{label}}</span>
+        </button>
+        {{/each}}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>{{localize "ATTACKENDEX.CategoryLabel"}}</legend>
+      <div class="ad-chips ad-cat-chips {{#if categoriesActive}}has-active{{/if}}">
+        {{#each categories}}
+        <button type="button" class="ad-chip ad-cat-chip {{#if active}}active{{/if}}"
+                data-action="toggleCategory" data-value="{{key}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
+          <img src="{{icon}}" alt="" inert>{{label}}
+        </button>
+        {{/each}}
+      </div>
+    </fieldset>
+
+    <fieldset class="ad-fields">
+      <label>
+        <span>{{localize "ATTACKENDEX.Column.target"}}</span>
+        <select name="target">
+          <option value="">{{localize "ATTACKENDEX.Any"}}</option>
+          {{#each targets}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+        </select>
+      </label>
+
+      <label>
+        <span>{{localize "ATTACKENDEX.Column.accuracy"}}</span>
+        <select name="accStat">
+          <option value="">{{localize "ATTACKENDEX.Any"}}</option>
+          {{#if accAttributes.length}}
+          <optgroup label="{{localize 'ATTACKENDEX.Attributes'}}">
+            {{#each accAttributes}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </optgroup>
+          {{/if}}
+          {{#if accSkills.length}}
+          <optgroup label="{{localize 'ATTACKENDEX.Skills'}}">
+            {{#each accSkills}}<option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}}</option>{{/each}}
+          </optgroup>
+          {{/if}}
+        </select>
+      </label>
+
+      <div class="ad-range">
+        <span>{{localize "ATTACKENDEX.Column.power"}}</span>
+        <input type="number" name="powerMin" min="0" step="1" value="{{filters.powerMin}}"
+               placeholder="{{localize 'ATTACKENDEX.Min'}}" aria-label="{{localize 'ATTACKENDEX.PowerMin'}}">
+        <span class="ad-range-sep" aria-hidden="true">{{localize "ATTACKENDEX.To"}}</span>
+        <input type="number" name="powerMax" min="0" step="1" value="{{filters.powerMax}}"
+               placeholder="{{localize 'ATTACKENDEX.Max'}}" aria-label="{{localize 'ATTACKENDEX.PowerMax'}}">
+      </div>
+
+      {{#if sources.length}}
+      <label>
+        <span>{{localize "ATTACKENDEX.Source"}}</span>
+        <select name="source">
+          <option value="">{{localize "ATTACKENDEX.AllSources"}}</option>
+          {{#each sources}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{label}} ({{count}})</option>{{/each}}
+        </select>
+      </label>
+      {{/if}}
+    </fieldset>
+
+    <fieldset class="ad-fields">
+      <legend>{{localize "ATTACKENDEX.Game.Title"}}</legend>
+      <label class="ad-check ad-check-inline">
+        <input type="checkbox" name="tmOnly" {{checked filters.tmOnly}}>
+        {{localize "ATTACKENDEX.Game.TMOnly"}}
+      </label>
+      {{#if team.length}}
+      <label class="ad-learnable-field">
+        <span>{{localize "ATTACKENDEX.Game.LearnableBy"}}</span>
+        <select name="learnableBy">
+          <option value="">{{localize "ATTACKENDEX.Any"}}</option>
+          <option value="team" {{#if learnableTeam}}selected{{/if}}>{{localize "ATTACKENDEX.Game.AnyTeam"}}</option>
+          {{#each team}}<option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>{{/each}}
+        </select>
+      </label>
+      {{/if}}
+    </fieldset>
+
+    {{#if flags.length}}
+    <fieldset>
+      <legend>{{localize "ATTACKENDEX.Properties"}}</legend>
+      <div class="ad-chips ad-flag-chips">
+        {{#each flags}}
+        <button type="button" class="ad-chip ad-flag-chip {{#if active}}active{{/if}}"
+                data-action="toggleFlag" data-value="{{key}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
+          {{label}} <span class="ad-chip-count">{{count}}</span>
+        </button>
+        {{/each}}
+      </div>
+    </fieldset>
+    {{/if}}
+
+    <button type="button" class="ad-reset" data-action="resetFilters">
+      <i class="fa-solid fa-rotate-left" inert></i> {{localize "ATTACKENDEX.Reset"}}
+    </button>
+  </aside>
+
+  <section class="ad-results">
+    <nav class="ad-tabs" role="tablist" aria-label="{{localize 'ATTACKENDEX.TeamView.Views'}}">
+      <button type="button" role="tab" data-action="switchView" data-view="all">
+        <i class="fa-solid fa-list" inert></i> {{localize "ATTACKENDEX.TeamView.All"}}
+      </button>
+      <button type="button" role="tab" data-action="switchView" data-view="team">
+        <i class="fa-solid fa-paw" inert></i> {{localize "ATTACKENDEX.TeamView.Tab"}}
+      </button>
+    </nav>
+    <div class="ad-colhead" role="toolbar" aria-label="{{localize 'ATTACKENDEX.SortBy'}}">
+      {{#each sortKeys}}
+      <button type="button" class="ad-col-{{key}} {{#if active}}active{{/if}}" data-action="sortBy" data-sort="{{key}}">
+        {{label}} <i class="{{#if icon}}fa-solid {{icon}}{{/if}}" inert></i>
+      </button>
+      {{/each}}
+    </div>
+    <ol class="ad-list" role="listbox" aria-label="{{localize 'ATTACKENDEX.Title'}}"></ol>
+    <div class="ad-team-view" hidden></div>
+    <footer class="ad-results-foot">
+      <span class="ad-count" aria-live="polite"></span>
+      <span class="ad-gamedata" aria-live="polite"></span>
+      <span class="ad-hint"><i class="fa-solid fa-hand-pointer" inert></i> {{localize "ATTACKENDEX.DragHint"}}</span>
+    </footer>
+  </section>
+
+  <section class="ad-detail" aria-live="polite">
+    <div class="ad-placeholder">
+      <span class="ad-placeholder-icon"><i class="fa-solid fa-book-open" inert></i></span>
+      <p>{{localize "ATTACKENDEX.Placeholder"}}</p>
+    </div>
+  </section>
+</div>

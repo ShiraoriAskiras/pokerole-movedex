@@ -1,0 +1,262 @@
+{
+  "ATTACKENDEX": {
+    "Title": "Move Dex",
+    "Keybinding": {
+      "Name": "Open Move Dex",
+      "Hint": "Opens the searchable list of all moves."
+    },
+    "Filters": "Filters",
+    "SearchPlaceholder": "Search moves",
+    "SearchEffect": "Also search effect text",
+    "Column": {
+      "type": "Type",
+      "name": "Name",
+      "power": "Power",
+      "accuracy": "Accuracy",
+      "target": "Target",
+      "tm": "TM"
+    },
+    "CategoryLabel": "Category",
+    "Any": "Any",
+    "Attributes": "Attributes",
+    "Skills": "Skills",
+    "Min": "min",
+    "Max": "max",
+    "PowerMin": "Minimum power",
+    "PowerMax": "Maximum power",
+    "To": "to",
+    "Source": "Source",
+    "AllSources": "All sources",
+    "Properties": "Properties",
+    "Reset": "Reset filters",
+    "SortBy": "Sort by",
+    "DragHint": "Drag a move onto a character sheet to teach it.",
+    "Placeholder": "Pick a move from the list to see its details.",
+    "Count": "{shown} of {total} moves",
+    "NoMatches": "No move matches these filters. Loosen or reset them.",
+    "NoMoves": "No moves found. Check that the Pokérole move compendium is visible to you.",
+    "NotFound": "This move could not be loaded. It may have been deleted.",
+    "WorldItems": "World items",
+    "Or": "or",
+    "Damage": "Damage",
+    "Effect": "Added effect",
+    "AddTo": "Teach to",
+    "AddToActor": "Teach to character",
+    "PostChat": "Post to chat",
+    "OpenSheet": "Open sheet",
+    "Notify": {
+      "NoActor": "Select a token or assign yourself a character first.",
+      "NotOwner": "You don't own {actor}.",
+      "AlreadyKnown": "{actor} already has {move}.",
+      "Added": "{actor} learned {move}."
+    },
+    "Heal": {
+      "basic": "Basic heal",
+      "complete": "Complete heal",
+      "custom": "Heals {amount} HP",
+      "leech": "Drains HP"
+    },
+    "Flag": {
+      "highCritical": "High critical",
+      "alwaysCrit": "Always critical",
+      "lethal": "Lethal",
+      "physicalRanged": "Physical ranged",
+      "charge": "Charge",
+      "mustRecharge": "Must recharge",
+      "fistBased": "Fist-based",
+      "soundBased": "Sound-based",
+      "biteMove": "Bite",
+      "cutterMove": "Cutter",
+      "windMove": "Wind",
+      "powderMove": "Powder",
+      "shieldMove": "Shield",
+      "destroyShield": "Destroys shields",
+      "neverFail": "Never fails",
+      "switcherMove": "Switcher",
+      "recoil": "Recoil",
+      "rampage": "Rampage",
+      "doubleAction": "Double action",
+      "successiveActions": "Successive actions",
+      "userFaints": "User faints",
+      "resetTerrain": "Resets terrain",
+      "resistedWithDefense": "Resisted with Defense",
+      "ignoreDefenses": "Ignores defenses",
+      "maneuver": "Maneuver",
+      "priority": "Priority",
+      "latePriority": "Low priority",
+      "accuracyReduction": "Accuracy reduction",
+      "heal": "Heals",
+      "projectileMove": "Projectile",
+      "tripleAction": "Triple action"
+    },
+    "Game": {
+      "Title": "Scarlet/Violet",
+      "TMOnly": "TM moves only",
+      "LearnableBy": "Learnable by",
+      "AnyTeam": "Anyone on the team",
+      "Loading": "Loading game data …",
+      "TMError": "TM data unavailable",
+      "Team": "Learnsets {ok}/{total}",
+      "NoTeam": "No Pokémon of your own",
+      "Reload": "Reload",
+      "Editions": "Games: {list}",
+      "Unavailable": "{list}: no data in PokéAPI yet"
+    },
+    "Method": {
+      "level": "Lv. {level}",
+      "evolution": "Evo",
+      "egg": "Egg",
+      "tutor": "Tutor"
+    },
+    "Team": {
+      "Title": "Your team",
+      "LearnableBy": "Learnable by: {names}",
+      "Cannot": "can't learn it",
+      "NotInGame": "in none of the allowed games",
+      "Unknown": "not found in PokéAPI, set its name",
+      "Error": "Learnset not loaded",
+      "SetName": "Set PokéAPI name",
+      "SetNameTitle": "PokéAPI name for {actor}",
+      "SetNameHint": "English name as PokéAPI uses it, e.g. vulpix-alola or tauros-paldea-combat-breed. Leave empty to detect it automatically.",
+      "Save": "Save"
+    },
+    "Edition": {
+      "sword-shield": "Sword/Shield",
+      "brilliant-diamond-shining-pearl": "Brilliant Diamond/Shining Pearl",
+      "ultra-sun-ultra-moon": "Ultra Sun/Ultra Moon",
+      "sun-moon": "Sun/Moon",
+      "omega-ruby-alpha-sapphire": "Omega Ruby/Alpha Sapphire",
+      "x-y": "X/Y",
+      "black-2-white-2": "Black 2/White 2",
+      "black-white": "Black/White",
+      "scarlet-violet": "Scarlet/Violet",
+      "legends-za": "Legends: Z-A"
+    },
+    "TeamView": {
+      "Views": "View",
+      "All": "All moves",
+      "Tab": "Team learnsets",
+      "Count": "{count} moves for {name}",
+      "Known": "Already knows this move",
+      "NotInCompendium": "not in the Pokérole compendium",
+      "Group": {
+        "level-up": "By level",
+        "machine": "By TM",
+        "egg": "Egg moves",
+        "tutor": "Tutor",
+        "other": "Other"
+      },
+      "Editions": "Learnset from: {list}.",
+      "Missing": "Not in: {list}."
+    },
+    "Settings": {
+      "Edition": {
+        "legends-za": "Learnsets: Legends: Z-A",
+        "scarlet-violet": "Learnsets: Scarlet/Violet",
+        "sword-shield": "Learnsets: Sword/Shield",
+        "ultra-sun-ultra-moon": "Learnsets: Ultra Sun/Ultra Moon"
+      },
+      "EditionHint": "Moves from this game count as learnable (Move Dex). A move is learnable if the Pokémon learns it in any allowed game."
+    },
+    "EditionShort": {
+      "legends-za": "Z-A",
+      "scarlet-violet": "SV",
+      "sword-shield": "SwSh",
+      "ultra-sun-ultra-moon": "USUM"
+    },
+    "Target": {
+      "Foe": "Foe",
+      "Random Foe": "Random Foe",
+      "All Foes": "All Foes",
+      "Self": "User",
+      "Ally": "One Ally",
+      "All Allies": "User and Allies",
+      "Area": "Area",
+      "Battlefield": "Battlefield",
+      "Foe's Battlefield": "Battlefield (Foes)",
+      "Ally's Battlefield": "Battlefield (Allies)"
+    }
+  },
+  "PKWILD": {
+    "Settings": {
+      "AutoOnDrop": {
+        "Name": "When dropped on the scene",
+        "Hint": "What happens when the GM drops a Pokémon token onto the scene. Tokens dropped together are collected.",
+        "Off": "Do nothing",
+        "Ask": "Open dialog",
+        "Auto": "Automatically with the last used settings"
+      },
+      "IncludeLinked": {
+        "Name": "Include linked tokens",
+        "Hint": "Normally only unlinked tokens (wild Pokémon) are set up automatically. Linked tokens change the actual actor!"
+      },
+      "HudButton": {
+        "Name": "Token HUD button",
+        "Hint": "Paw button in the Token HUD. Left click: dialog, right click: reroll instantly with the last settings."
+      },
+      "ChatSummary": {
+        "Name": "Chat summary",
+        "Hint": "Whispers the GM an overview of rank and moves of the configured Pokémon."
+      }
+    },
+    "Dialog": {
+      "Title": "Set up wild Pokémon",
+      "Targets": "{count} Pokémon:",
+      "Rank": "Rank",
+      "RankRecommended": "Pokédex suggestion",
+      "Spread": "Variation",
+      "SpreadNone": "None",
+      "Focus": "Focus",
+      "FocusBalanced": "Balanced",
+      "FocusOffense": "Offensive",
+      "FocusDefense": "Defensive",
+      "FocusHint": "Skills follow the chosen moves (Brawl only for physical, Channel only for special moves); Clash and Evasion always get points.",
+      "What": "Set up",
+      "moves": "Moves (Insight + 3)",
+      "attributes": "Attributes",
+      "skills": "Skills",
+      "social": "Social attributes",
+      "nature": "Random nature & gender",
+      "ability": "Random ability (if several)",
+      "refill": "Refill HP and Will",
+      "Apply": "Roll",
+      "Cancel": "Cancel",
+      "Extra": "Extra moves (game data)",
+      "ExtraNone": "None",
+      "ExtraHint": "From the Move Dex: moves the species learns in the games that exist in the compendium. They take slots of Insight + 3 and their power is capped by rank.",
+      "SpreadToggle": "Variation ± 1 rank"
+    },
+    "Style": {
+      "physical": "physical",
+      "special": "special",
+      "mixed": "mixed"
+    },
+    "Chat": {
+      "Title": "Wild Pokémon set up",
+      "Speaker": "Wild Pokémon",
+      "FewMoves": "Fewer learnable moves than slots.",
+      "ExtraTooltip": "Extra move from game data (Move Dex)",
+      "NoExtras": "No fitting game data moves found (offline or Pokémon not matched?)."
+    },
+    "Notify": {
+      "GMOnly": "Only the GM can set up wild Pokémon.",
+      "NoPokemon": "No Pokémon tokens selected.",
+      "Done": "{count} Pokémon set up.",
+      "Failed": "Setup failed: {name}"
+    },
+    "Control": {
+      "Title": "Set up wild Pokémon (selected tokens)"
+    },
+    "HUD": {
+      "Tooltip": "Set up wild Pokémon (right click: reroll instantly)"
+    }
+  },
+  "MERGE": {
+    "Intro": "{title} replaces these modules that are still active:",
+    "Question": "Turn them off and reload now? Saved data and settings are carried over automatically afterwards. The old data is kept.",
+    "StillActive": "{title}: the old single modules are still active – effects apply twice. Please turn them off in Manage Modules.",
+    "PlayerWarn": "{title}: the GM still has to turn off the old single modules.",
+    "Migrated": "{title}: data carried over ({docs} documents, {settings} settings).",
+    "Failed": "{title}: carrying over the data failed – details in the console (F12). The old data is unchanged."
+  }
+}

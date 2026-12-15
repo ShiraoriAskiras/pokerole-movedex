@@ -1,0 +1,322 @@
+{
+  "ATTACKENDEX": {
+    "Title": "Attacken-Dex",
+    "Keybinding": {
+      "Name": "Attacken-Dex öffnen",
+      "Hint": "Öffnet die durchsuchbare Liste aller Attacken."
+    },
+    "Filters": "Filter",
+    "SearchPlaceholder": "Attacke suchen",
+    "SearchEffect": "Auch im Effekttext suchen",
+    "Column": {
+      "type": "Typ",
+      "name": "Name",
+      "power": "Stärke",
+      "accuracy": "Genauigkeit",
+      "target": "Ziel",
+      "tm": "TM"
+    },
+    "CategoryLabel": "Kategorie",
+    "Any": "Beliebig",
+    "Attributes": "Attribute",
+    "Skills": "Fertigkeiten",
+    "Min": "min",
+    "Max": "max",
+    "PowerMin": "Mindeststärke",
+    "PowerMax": "Höchststärke",
+    "To": "bis",
+    "Source": "Quelle",
+    "AllSources": "Alle Quellen",
+    "Properties": "Eigenschaften",
+    "Reset": "Filter zurücksetzen",
+    "SortBy": "Sortieren nach",
+    "DragHint": "Attacke auf ein Charakterblatt ziehen, um sie beizubringen.",
+    "Placeholder": "Wähle eine Attacke aus der Liste, um ihre Details zu sehen.",
+    "Count": "{shown} von {total} Attacken",
+    "NoMatches": "Keine Attacke passt zu diesen Filtern. Lockere oder setze sie zurück.",
+    "NoMoves": "Keine Attacken gefunden. Prüfe, ob das Attacken-Kompendium von Pokérole für dich sichtbar ist.",
+    "NotFound": "Diese Attacke konnte nicht geladen werden. Vielleicht wurde sie gelöscht.",
+    "WorldItems": "Welt-Gegenstände",
+    "Or": "oder",
+    "Damage": "Schaden",
+    "Effect": "Zusatzeffekt",
+    "AddTo": "Beibringen:",
+    "AddToActor": "Charakter beibringen",
+    "PostChat": "Im Chat posten",
+    "OpenSheet": "Blatt öffnen",
+    "Notify": {
+      "NoActor": "Wähle zuerst einen Token aus oder weise dir einen Charakter zu.",
+      "NotOwner": "Du bist nicht Besitzer von {actor}.",
+      "AlreadyKnown": "{actor} kennt {move} bereits.",
+      "Added": "{actor} hat {move} gelernt."
+    },
+    "Heal": {
+      "basic": "Einfache Heilung",
+      "complete": "Vollständige Heilung",
+      "custom": "Heilt {amount} KP",
+      "leech": "Absorbiert KP"
+    },
+    "Flag": {
+      "highCritical": "Hohe Volltrefferquote",
+      "alwaysCrit": "Immer Volltreffer",
+      "lethal": "Tödlich",
+      "physicalRanged": "Physisch auf Distanz",
+      "charge": "Aufladen",
+      "mustRecharge": "Muss sich erholen",
+      "fistBased": "Schlag",
+      "soundBased": "Klang",
+      "biteMove": "Biss",
+      "cutterMove": "Schneide",
+      "windMove": "Wind",
+      "powderMove": "Pulver",
+      "shieldMove": "Schutz",
+      "destroyShield": "Durchbricht Schutz",
+      "neverFail": "Schlägt nie fehl",
+      "switcherMove": "Auswechseln",
+      "recoil": "Rückstoß",
+      "rampage": "Amok",
+      "doubleAction": "Doppelaktion",
+      "successiveActions": "Aufeinanderfolgende Aktionen",
+      "userFaints": "Anwender wird besiegt",
+      "resetTerrain": "Setzt Feld zurück",
+      "resistedWithDefense": "Mit Verteidigung abgewehrt",
+      "ignoreDefenses": "Ignoriert Verteidigung",
+      "maneuver": "Manöver",
+      "priority": "Priorität",
+      "latePriority": "Niedrige Priorität",
+      "accuracyReduction": "Genauigkeitsabzug",
+      "heal": "Heilt",
+      "projectileMove": "Geschoss",
+      "tripleAction": "Dreifachaktion"
+    },
+    "Type": {
+      "none": "Typlos",
+      "normal": "Normal",
+      "bug": "Käfer",
+      "dark": "Unlicht",
+      "dragon": "Drache",
+      "electric": "Elektro",
+      "fairy": "Fee",
+      "fighting": "Kampf",
+      "fire": "Feuer",
+      "flying": "Flug",
+      "ghost": "Geist",
+      "grass": "Pflanze",
+      "ground": "Boden",
+      "ice": "Eis",
+      "poison": "Gift",
+      "psychic": "Psycho",
+      "rock": "Gestein",
+      "steel": "Stahl",
+      "water": "Wasser"
+    },
+    "Category": {
+      "physical": "Physisch",
+      "special": "Speziell",
+      "support": "Status"
+    },
+    "Target": {
+      "Foe": "Ein Gegner",
+      "Random Foe": "Zufälliger Gegner",
+      "All Foes": "Alle Gegner",
+      "Area": "Bereich",
+      "Battlefield": "Kampffeld",
+      "Self": "Anwender",
+      "Ally": "Ein Verbündeter",
+      "All Allies": "Anwender und Verbündete",
+      "Foe's Battlefield": "Kampffeld (Gegner)",
+      "Ally's Battlefield": "Kampffeld (Verbündete)"
+    },
+    "Stat": {
+      "strength": "Kraft",
+      "dexterity": "Geschick",
+      "vitality": "Vitalität",
+      "special": "Spezial",
+      "insight": "Einsicht",
+      "brawl": "Raufen",
+      "channel": "Kanalisieren",
+      "clash": "Konter",
+      "evasion": "Ausweichen",
+      "alert": "Wachsamkeit",
+      "athletic": "Athletik",
+      "nature": "Natur",
+      "stealth": "Heimlichkeit",
+      "charm": "Charme",
+      "etiquette": "Etikette",
+      "intimidate": "Einschüchtern",
+      "perform": "Darbietung",
+      "crafts": "Handwerk",
+      "lore": "Wissen",
+      "medicine": "Medizin",
+      "science": "Wissenschaft",
+      "throw": "Werfen",
+      "weapon": "Waffen",
+      "empathy": "Empathie",
+      "tough": "Robustheit",
+      "cool": "Coolness",
+      "beauty": "Schönheit",
+      "cute": "Niedlichkeit",
+      "clever": "Klugheit",
+      "happiness": "Zuneigung",
+      "loyalty": "Loyalität",
+      "will": "Wille"
+    },
+    "Game": {
+      "Title": "Karmesin/Purpur",
+      "TMOnly": "Nur TM-Attacken",
+      "LearnableBy": "Lernbar für",
+      "AnyTeam": "Irgendwer im Team",
+      "Loading": "Spieldaten werden geladen …",
+      "TMError": "TM-Daten nicht verfügbar",
+      "Team": "Lernlisten {ok}/{total}",
+      "NoTeam": "Keine eigenen Pokémon",
+      "Reload": "Neu laden",
+      "Editions": "Editionen: {list}",
+      "Unavailable": "{list}: noch keine Daten in PokéAPI"
+    },
+    "Method": {
+      "level": "Lv. {level}",
+      "evolution": "Entw.",
+      "egg": "Ei",
+      "tutor": "Attacken-Lehrer"
+    },
+    "Team": {
+      "Title": "Dein Team",
+      "LearnableBy": "Lernbar für: {names}",
+      "Cannot": "kann sie nicht lernen",
+      "NotInGame": "in keiner der erlaubten Editionen",
+      "Unknown": "in PokéAPI nicht gefunden, Namen festlegen",
+      "Error": "Lernliste nicht geladen",
+      "SetName": "PokéAPI-Namen festlegen",
+      "SetNameTitle": "PokéAPI-Name für {actor}",
+      "SetNameHint": "Englischer Name, wie PokéAPI ihn verwendet, z. B. vulpix-alola oder tauros-paldea-combat-breed. Leer lassen, um ihn automatisch zu ermitteln.",
+      "Save": "Speichern"
+    },
+    "Edition": {
+      "sword-shield": "Schwert/Schild",
+      "brilliant-diamond-shining-pearl": "Strahlender Diamant/Leuchtende Perle",
+      "ultra-sun-ultra-moon": "Ultrasonne/Ultramond",
+      "sun-moon": "Sonne/Mond",
+      "omega-ruby-alpha-sapphire": "Omega Rubin/Alpha Saphir",
+      "x-y": "X/Y",
+      "black-2-white-2": "Schwarz 2/Weiß 2",
+      "black-white": "Schwarz/Weiß",
+      "scarlet-violet": "Karmesin/Purpur",
+      "legends-za": "Legenden: Z-A"
+    },
+    "TeamView": {
+      "Views": "Ansicht",
+      "All": "Alle Attacken",
+      "Tab": "Team-Lernlisten",
+      "Count": "{count} Attacken für {name}",
+      "Known": "Kennt diese Attacke bereits",
+      "NotInCompendium": "nicht im Pokérole-Kompendium",
+      "Group": {
+        "level-up": "Durch Level",
+        "machine": "Per TM",
+        "egg": "Ei-Attacken",
+        "tutor": "Attacken-Lehrer",
+        "other": "Sonstige"
+      },
+      "Editions": "Lernliste aus: {list}.",
+      "Missing": "Nicht enthalten in: {list}."
+    },
+    "Settings": {
+      "Edition": {
+        "legends-za": "Lernlisten: Legenden: Z-A",
+        "scarlet-violet": "Lernlisten: Karmesin/Purpur",
+        "sword-shield": "Lernlisten: Schwert/Schild",
+        "ultra-sun-ultra-moon": "Lernlisten: Ultrasonne/Ultramond"
+      },
+      "EditionHint": "Attacken aus dieser Edition zählen als lernbar (Attacken-Dex). Eine Attacke ist lernbar, wenn das Pokémon sie in irgendeiner erlaubten Edition lernt."
+    },
+    "EditionShort": {
+      "legends-za": "Z-A",
+      "scarlet-violet": "KP",
+      "sword-shield": "SS",
+      "ultra-sun-ultra-moon": "USUM"
+    }
+  },
+  "PKWILD": {
+    "Settings": {
+      "AutoOnDrop": {
+        "Name": "Beim Aufs-Feld-Ziehen",
+        "Hint": "Was passiert, wenn der GM ein Pokémon-Token auf die Szene zieht. Mehrere gleichzeitig gezogene Tokens werden gesammelt.",
+        "Off": "Nichts tun",
+        "Ask": "Dialog öffnen",
+        "Auto": "Automatisch mit den zuletzt benutzten Einstellungen"
+      },
+      "IncludeLinked": {
+        "Name": "Auch verknüpfte Tokens",
+        "Hint": "Normalerweise werden nur unverknüpfte Tokens (wilde Pokémon) automatisch eingerichtet. Verknüpfte Tokens verändern den eigentlichen Akteur!"
+      },
+      "HudButton": {
+        "Name": "Knopf im Token-HUD",
+        "Hint": "Pfoten-Knopf im Token-HUD. Linksklick: Dialog, Rechtsklick: sofort neu würfeln mit den letzten Einstellungen."
+      },
+      "ChatSummary": {
+        "Name": "Zusammenfassung im Chat",
+        "Hint": "Schickt dem GM eine Übersicht mit Rang und Attacken der eingerichteten Pokémon."
+      }
+    },
+    "Dialog": {
+      "Title": "Wilde Pokémon einrichten",
+      "Targets": "{count} Pokémon:",
+      "Rank": "Rang",
+      "RankRecommended": "Pokédex-Empfehlung",
+      "Spread": "Streuung",
+      "SpreadNone": "Keine",
+      "Focus": "Schwerpunkt",
+      "FocusBalanced": "Ausgewogen",
+      "FocusOffense": "Offensiv",
+      "FocusDefense": "Defensiv",
+      "FocusHint": "Skills richten sich nach den gewählten Attacken (Kampf nur bei physischen, Kanalisieren nur bei speziellen); Clash und Ausweichen bekommen immer Punkte.",
+      "What": "Einrichten",
+      "moves": "Attacken (Einsicht + 3)",
+      "attributes": "Attribute",
+      "skills": "Skills",
+      "social": "Soziale Attribute",
+      "nature": "Wesen & Geschlecht zufällig",
+      "ability": "Fähigkeit zufällig (wenn mehrere)",
+      "refill": "KP und Wille auffüllen",
+      "Apply": "Würfeln",
+      "Cancel": "Abbrechen",
+      "Extra": "Zusatzattacken (Spieldaten)",
+      "ExtraNone": "Keine",
+      "ExtraHint": "Aus dem Attacken-Dex: Attacken, die die Spezies in den Spielen lernt und die im Kompendium existieren. Sie belegen Plätze von Einsicht + 3 und sind in der Stärke durch den Rang begrenzt.",
+      "SpreadToggle": "Streuung ± 1 Rang"
+    },
+    "Style": {
+      "physical": "physisch",
+      "special": "speziell",
+      "mixed": "gemischt"
+    },
+    "Chat": {
+      "Title": "Wilde Pokémon eingerichtet",
+      "Speaker": "Wilde Pokémon",
+      "FewMoves": "Weniger lernbare Attacken als Plätze vorhanden.",
+      "ExtraTooltip": "Zusatzattacke aus den Spieldaten (Attacken-Dex)",
+      "NoExtras": "Keine passenden Spieldaten-Attacken gefunden (offline oder Pokémon nicht zugeordnet?)."
+    },
+    "Notify": {
+      "GMOnly": "Nur der GM kann wilde Pokémon einrichten.",
+      "NoPokemon": "Keine Pokémon-Tokens ausgewählt.",
+      "Done": "{count} Pokémon eingerichtet.",
+      "Failed": "Einrichten fehlgeschlagen: {name}"
+    },
+    "Control": {
+      "Title": "Wilde Pokémon einrichten (ausgewählte Tokens)"
+    },
+    "HUD": {
+      "Tooltip": "Wildes Pokémon einrichten (Rechtsklick: sofort neu würfeln)"
+    }
+  },
+  "MERGE": {
+    "Intro": "{title} ersetzt diese Module, die noch aktiv sind:",
+    "Question": "Jetzt abschalten und neu laden? Gespeicherte Daten und Einstellungen werden danach automatisch übernommen. Die alten Daten bleiben erhalten.",
+    "StillActive": "{title}: Die alten Einzelmodule sind noch aktiv – alles wirkt doppelt. Bitte in der Modulverwaltung abschalten.",
+    "PlayerWarn": "{title}: Die SL muss die alten Einzelmodule noch abschalten.",
+    "Migrated": "{title}: Daten übernommen ({docs} Dokumente, {settings} Einstellungen).",
+    "Failed": "{title}: Die Datenübernahme ist fehlgeschlagen – Details in der Konsole (F12). Die alten Daten sind unverändert."
+  }
+}
