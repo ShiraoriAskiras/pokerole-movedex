@@ -1,22 +1,22 @@
-<article class="ad-card {{typeClass}} {{#if chat}}ad-card-chat{{/if}}">
-  <header class="ad-card-head">
-    <img class="ad-card-emblem" src="{{typeIcon}}" alt="" inert>
-    <div class="ad-card-title">
+<article class="pmdx-card {{typeClass}} {{#if chat}}pmdx-card-chat{{/if}}">
+  <header class="pmdx-card-head">
+    <img class="pmdx-card-emblem" src="{{typeIcon}}" alt="" inert>
+    <div class="pmdx-card-title">
       <h2>{{name}}</h2>
-      <div class="ad-card-tags">
-        <span class="ad-card-type"><img src="{{typeIcon}}" alt="" inert>{{typeLabel}}</span>
-        <span class="ad-card-cat">{{#if categoryIcon}}<img src="{{categoryIcon}}" alt="" inert>{{/if}}{{categoryLabel}}</span>
-        {{#if tm}}<span class="ad-card-tm"><i class="fa-solid fa-compact-disc" inert></i>{{tm}}</span>{{/if}}
+      <div class="pmdx-card-tags">
+        <span class="pmdx-card-type"><img src="{{typeIcon}}" alt="" inert>{{typeLabel}}</span>
+        <span class="pmdx-card-cat">{{#if categoryIcon}}<img src="{{categoryIcon}}" alt="" inert>{{/if}}{{categoryLabel}}</span>
+        {{#if tm}}<span class="pmdx-card-tm"><i class="fa-solid fa-compact-disc" inert></i>{{tm}}</span>{{/if}}
       </div>
     </div>
-    <div class="ad-card-power" aria-label="{{localize 'ATTACKENDEX.Column.power'}} {{power}}">
+    <div class="pmdx-card-power" aria-label="{{localize 'ATTACKENDEX.Column.power'}} {{power}}">
       <strong>{{power}}</strong>
       <span>{{localize "ATTACKENDEX.Column.power"}}</span>
     </div>
   </header>
 
-  <div class="ad-card-body">
-    <dl class="ad-card-stats">
+  <div class="pmdx-card-body">
+    <dl class="pmdx-card-stats">
       <div>
         <dt>{{localize "ATTACKENDEX.Column.accuracy"}}</dt>
         <dd>{{#if accuracy}}{{accuracy}}{{else}}–{{/if}}</dd>
@@ -32,14 +32,14 @@
     </dl>
 
     {{#if effect}}
-    <section class="ad-card-effect">
+    <section class="pmdx-card-effect">
       <h3>{{localize "ATTACKENDEX.Effect"}}</h3>
       <p>{{effect}}</p>
     </section>
     {{/if}}
 
     {{#if flags.length}}
-    <ul class="ad-card-flags">
+    <ul class="pmdx-card-flags">
       {{#each flags}}
       <li>{{#if icon}}<img src="{{icon}}" alt="" inert>{{else if heal}}<i class="fa-solid fa-heart-pulse" inert></i>{{/if}}{{label}}</li>
       {{/each}}
@@ -47,18 +47,18 @@
     {{/if}}
 
     {{#if team.length}}
-    <section class="ad-card-team">
+    <section class="pmdx-card-team">
       <h3><i class="fa-solid fa-paw" inert></i> {{localize "ATTACKENDEX.Team.Title"}}</h3>
       <ul>
         {{#each team}}
         <li class="{{#if can}}can{{else}}cannot{{/if}}">
           <img src="{{img}}" alt="" inert>
-          <span class="ad-team-name" {{#if pokeapi}}data-tooltip="PokéAPI: {{pokeapi}}"{{/if}}>
+          <span class="pmdx-team-name" {{#if pokeapi}}data-tooltip="PokéAPI: {{pokeapi}}"{{/if}}>
             {{name}}{{#if showPokeapi}}<small>{{pokeapi}}</small>{{/if}}
           </span>
-          <span class="ad-team-how">{{#if can}}<i class="fa-solid fa-check" inert></i> {{/if}}{{text}}</span>
+          <span class="pmdx-team-how">{{#if can}}<i class="fa-solid fa-check" inert></i> {{/if}}{{text}}</span>
           {{#if canEdit}}
-          <button type="button" class="ad-icon-btn" data-action="setPokeapiName" data-actor-id="{{id}}"
+          <button type="button" class="pmdx-icon-btn" data-action="setPokeapiName" data-actor-id="{{id}}"
                   data-tooltip="{{localize 'ATTACKENDEX.Team.SetName'}}" aria-label="{{localize 'ATTACKENDEX.Team.SetName'}}">
             <i class="fa-solid fa-pen" inert></i>
           </button>
@@ -70,19 +70,19 @@
     {{/if}}
 
     {{#if description}}
-    <section class="ad-card-desc">{{{description}}}</section>
+    <section class="pmdx-card-desc">{{{description}}}</section>
     {{/if}}
 
-    {{#if source}}<p class="ad-card-source">{{source}}</p>{{/if}}
+    {{#if source}}<p class="pmdx-card-source">{{source}}</p>{{/if}}
   </div>
 
   {{#unless chat}}
-  <footer class="ad-card-actions">
-    <button type="button" class="ad-btn-primary" data-action="addToActor" {{#unless actorName}}disabled data-tooltip="{{localize 'ATTACKENDEX.Notify.NoActor'}}"{{/unless}}>
+  <footer class="pmdx-card-actions">
+    <button type="button" class="pmdx-btn-primary" data-action="addToActor" {{#unless actorName}}disabled data-tooltip="{{localize 'ATTACKENDEX.Notify.NoActor'}}"{{/unless}}>
       <i class="fa-solid fa-graduation-cap" inert></i>
       {{#if actorName}}{{localize "ATTACKENDEX.AddTo"}} {{actorName}}{{else}}{{localize "ATTACKENDEX.AddToActor"}}{{/if}}
     </button>
-    <div class="ad-card-actions-row">
+    <div class="pmdx-card-actions-row">
       <button type="button" data-action="postChat"><i class="fa-solid fa-comment" inert></i> {{localize "ATTACKENDEX.PostChat"}}</button>
       <button type="button" data-action="openSheet"><i class="fa-solid fa-file-lines" inert></i> {{localize "ATTACKENDEX.OpenSheet"}}</button>
     </div>

@@ -229,7 +229,7 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
   static PARTS = {
     main: {
       template: TEMPLATE_MAIN,
-      scrollable: [".ad-filters", ".ad-list", ".ad-detail"]
+      scrollable: [".pmdx-filters", ".pmdx-list", ".pmdx-detail"]
     }
   };
 
@@ -379,7 +379,7 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
   }
 
   #updateGameStatus(loading) {
-    const element = this.element?.querySelector(".ad-gamedata");
+    const element = this.element?.querySelector(".pmdx-gamedata");
     if (!element) return;
     let text;
     if (loading) {
@@ -402,7 +402,7 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
         parts.push(t("Game.NoTeam"));
       }
       text = `<span>${esc(parts.join(", "))}</span>
-        <button type="button" class="ad-link-btn" data-action="reloadGameData">
+        <button type="button" class="pmdx-link-btn" data-action="reloadGameData">
           <i class="fa-solid fa-arrows-rotate" inert></i> ${esc(t("Game.Reload"))}
         </button>`;
     }
@@ -591,16 +591,16 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
       });
     }
 
-    const list = root.querySelector(".ad-list");
+    const list = root.querySelector(".pmdx-list");
     list?.addEventListener("dragstart", (event) => {
-      const row = event.target.closest?.(".ad-row");
+      const row = event.target.closest?.(".pmdx-row");
       if (!row) return;
       event.dataTransfer.setData("text/plain", JSON.stringify({ type: "Item", uuid: row.dataset.uuid }));
     });
     list?.addEventListener("keydown", (event) => this.#onListKeydown(event));
-    const teamView = root.querySelector(".ad-team-view");
+    const teamView = root.querySelector(".pmdx-team-view");
     teamView?.addEventListener("dragstart", (event) => {
-      const row = event.target.closest?.(".ad-row[data-uuid]");
+      const row = event.target.closest?.(".pmdx-row[data-uuid]");
       if (!row) return;
       event.dataTransfer.setData("text/plain", JSON.stringify({ type: "Item", uuid: row.dataset.uuid }));
     });
@@ -674,16 +674,16 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
     const tm = GameData.tmFor(m.slug);
     const learners = this.#learnIndex.get(m.slug);
     const team = learners?.length
-      ? `<span class="ad-team" data-tooltip="${esc(tf("Team.LearnableBy", { names: learners.map((l) => l.name).join(", ") }))}"><i class="fa-solid fa-paw" inert></i>${learners.length}</span>`
+      ? `<span class="pmdx-team" data-tooltip="${esc(tf("Team.LearnableBy", { names: learners.map((l) => l.name).join(", ") }))}"><i class="fa-solid fa-paw" inert></i>${learners.length}</span>`
       : "";
-    return `<li class="ad-row ${typeClass(m.type)}${selected ? " selected" : ""}" data-action="selectMove" data-uuid="${esc(m.uuid)}"
+    return `<li class="pmdx-row ${typeClass(m.type)}${selected ? " selected" : ""}" data-action="selectMove" data-uuid="${esc(m.uuid)}"
         draggable="true" tabindex="0" role="option" aria-selected="${selected}">
-      <span class="ad-type" data-tooltip="${esc(typeLabel(m.type))}"><img src="${typeIcon(m.type)}" alt="${esc(typeLabel(m.type))}"></span>
-      <span class="ad-name"><img class="ad-cat" src="${categoryIcon(m.category)}" alt="${esc(catLabel)}" data-tooltip="${esc(catLabel)}"><span class="ad-name-text">${esc(m.name)}</span>${team}</span>
-      <span class="ad-power">${m.power || "–"}</span>
-      <span class="ad-tm">${esc(tm ?? "–")}</span>
-      <span class="ad-acc">${esc(m.accuracyText) || "–"}</span>
-      <span class="ad-target">${esc(targetLabel(m.target)) || "–"}</span>
+      <span class="pmdx-type" data-tooltip="${esc(typeLabel(m.type))}"><img src="${typeIcon(m.type)}" alt="${esc(typeLabel(m.type))}"></span>
+      <span class="pmdx-name"><img class="pmdx-cat" src="${categoryIcon(m.category)}" alt="${esc(catLabel)}" data-tooltip="${esc(catLabel)}"><span class="pmdx-name-text">${esc(m.name)}</span>${team}</span>
+      <span class="pmdx-power">${m.power || "–"}</span>
+      <span class="pmdx-tm">${esc(tm ?? "–")}</span>
+      <span class="pmdx-acc">${esc(m.accuracyText) || "–"}</span>
+      <span class="pmdx-target">${esc(targetLabel(m.target)) || "–"}</span>
     </li>`;
   }
 
@@ -692,28 +692,28 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
     if (!root) return;
     this.#applyView();
     if (this.#view === "team") return this.#renderTeamView();
-    const list = root.querySelector(".ad-list");
+    const list = root.querySelector(".pmdx-list");
     if (!list) return;
     const moves = this.#filtered();
     list.innerHTML = moves.length
       ? moves.map((m) => this.#rowHtml(m)).join("")
-      : `<li class="ad-empty">${esc(this.#moves.length ? t("NoMatches") : t("NoMoves"))}</li>`;
-    const count = root.querySelector(".ad-count");
+      : `<li class="pmdx-empty">${esc(this.#moves.length ? t("NoMatches") : t("NoMoves"))}</li>`;
+    const count = root.querySelector(".pmdx-count");
     if (count) count.textContent = tf("Count", { shown: moves.length, total: this.#moves.length });
   }
 
   #applyView() {
     const root = this.element;
     const team = this.#view === "team";
-    for (const tab of root.querySelectorAll(".ad-tabs [data-view]")) {
+    for (const tab of root.querySelectorAll(".pmdx-tabs [data-view]")) {
       const active = tab.dataset.view === this.#view;
       tab.classList.toggle("active", active);
       tab.setAttribute("aria-selected", String(active));
     }
-    root.querySelector(".ad-colhead")?.toggleAttribute("hidden", team);
-    root.querySelector(".ad-list")?.toggleAttribute("hidden", team);
-    root.querySelector(".ad-team-view")?.toggleAttribute("hidden", !team);
-    root.querySelector(".ad-learnable-field")?.toggleAttribute("hidden", team);
+    root.querySelector(".pmdx-colhead")?.toggleAttribute("hidden", team);
+    root.querySelector(".pmdx-list")?.toggleAttribute("hidden", team);
+    root.querySelector(".pmdx-team-view")?.toggleAttribute("hidden", !team);
+    root.querySelector(".pmdx-learnable-field")?.toggleAttribute("hidden", team);
   }
 
   #moveForSlug(slug) {
@@ -731,13 +731,13 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
 
   #renderTeamView() {
     const root = this.element;
-    const container = root.querySelector(".ad-team-view");
-    const count = root.querySelector(".ad-count");
+    const container = root.querySelector(".pmdx-team-view");
+    const count = root.querySelector(".pmdx-count");
     if (!container) return;
 
     const team = GameData.team();
     if (!team.length) {
-      container.innerHTML = `<p class="ad-empty">${esc(t("Game.NoTeam"))}</p>`;
+      container.innerHTML = `<p class="pmdx-empty">${esc(t("Game.NoTeam"))}</p>`;
       if (count) count.textContent = "";
       return;
     }
@@ -747,14 +747,14 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
 
     const picker = team.map((a) => {
       const active = a.id === actor.id;
-      return `<button type="button" class="ad-team-pick${active ? " active" : ""}" role="tab"
+      return `<button type="button" class="pmdx-team-pick${active ? " active" : ""}" role="tab"
           aria-selected="${active}" data-action="pickTeamMember" data-actor-id="${esc(a.id)}">
         <img src="${esc(a.img)}" alt="" inert><span>${esc(a.name)}</span>
       </button>`;
     }).join("");
 
     const editButton = actor.isOwner
-      ? `<button type="button" class="ad-link-btn" data-action="setPokeapiName" data-actor-id="${esc(actor.id)}">
+      ? `<button type="button" class="pmdx-link-btn" data-action="setPokeapiName" data-actor-id="${esc(actor.id)}">
           <i class="fa-solid fa-pen" inert></i> ${esc(t("Team.SetName"))}</button>`
       : "";
 
@@ -811,20 +811,20 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
       for (const [key, entries] of Object.entries(groups)) {
         if (!entries.length) continue;
         entries.forEach((e) => unique.add(e.slug));
-        body += `<section class="ad-learn-group">
+        body += `<section class="pmdx-learn-group">
           <h3>${esc(t(`TeamView.Group.${key}`))} <span>${entries.length}</span></h3>
-          <ol class="ad-learn-list" role="listbox">
+          <ol class="pmdx-learn-list" role="listbox">
             ${entries.map((e) => this.#learnRowHtml(e, known)).join("")}
           </ol>
         </section>`;
       }
       shown = unique.size;
-      if (!body) body = `<p class="ad-empty">${esc(t("NoMatches"))}</p>`;
+      if (!body) body = `<p class="pmdx-empty">${esc(t("NoMatches"))}</p>`;
     }
 
     container.innerHTML = `
-      <div class="ad-team-picker" role="tablist">${picker}</div>
-      <p class="ad-team-info"><span>${esc(info)}</span>${editButton}</p>
+      <div class="pmdx-team-picker" role="tablist">${picker}</div>
+      <p class="pmdx-team-info"><span>${esc(info)}</span>${editButton}</p>
       ${body}`;
     if (count) count.textContent = learnset?.status === "ok" ? tf("TeamView.Count", { count: shown, name: actor.name }) : "";
   }
@@ -832,31 +832,31 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
   #learnRowHtml({ slug, move, methods }, known) {
     const how = this.#methodText(methods, slug);
     const knows = known.has(slug)
-      ? `<i class="fa-solid fa-circle-check ad-known" data-tooltip="${esc(t("TeamView.Known"))}" aria-label="${esc(t("TeamView.Known"))}"></i>`
+      ? `<i class="fa-solid fa-circle-check pmdx-known" data-tooltip="${esc(t("TeamView.Known"))}" aria-label="${esc(t("TeamView.Known"))}"></i>`
       : "";
     if (!move) {
-      return `<li class="ad-row ad-learn-row ad-missing" data-tooltip="${esc(t("TeamView.NotInCompendium"))}">
-        <span class="ad-how">${esc(how)}</span>
-        <span class="ad-type">–</span>
-        <span class="ad-name"><span class="ad-name-text">${esc(GameData.displayName(slug))}</span>${knows}</span>
-        <span class="ad-power">–</span>
-        <span class="ad-acc">${esc(t("TeamView.NotInCompendium"))}</span>
+      return `<li class="pmdx-row pmdx-learn-row pmdx-missing" data-tooltip="${esc(t("TeamView.NotInCompendium"))}">
+        <span class="pmdx-how">${esc(how)}</span>
+        <span class="pmdx-type">–</span>
+        <span class="pmdx-name"><span class="pmdx-name-text">${esc(GameData.displayName(slug))}</span>${knows}</span>
+        <span class="pmdx-power">–</span>
+        <span class="pmdx-acc">${esc(t("TeamView.NotInCompendium"))}</span>
       </li>`;
     }
     const selected = move.uuid === this.#selected;
     const catLabel = categoryLabel(move.category);
-    return `<li class="ad-row ad-learn-row ${typeClass(move.type)}${selected ? " selected" : ""}" data-action="selectMove" data-uuid="${esc(move.uuid)}"
+    return `<li class="pmdx-row pmdx-learn-row ${typeClass(move.type)}${selected ? " selected" : ""}" data-action="selectMove" data-uuid="${esc(move.uuid)}"
         draggable="true" tabindex="0" role="option" aria-selected="${selected}">
-      <span class="ad-how">${esc(how)}</span>
-      <span class="ad-type" data-tooltip="${esc(typeLabel(move.type))}"><img src="${typeIcon(move.type)}" alt="${esc(typeLabel(move.type))}"></span>
-      <span class="ad-name"><img class="ad-cat" src="${categoryIcon(move.category)}" alt="${esc(catLabel)}" data-tooltip="${esc(catLabel)}"><span class="ad-name-text">${esc(move.name)}</span>${knows}</span>
-      <span class="ad-power">${move.power || "–"}</span>
-      <span class="ad-acc">${esc(move.accuracyText) || "–"}</span>
+      <span class="pmdx-how">${esc(how)}</span>
+      <span class="pmdx-type" data-tooltip="${esc(typeLabel(move.type))}"><img src="${typeIcon(move.type)}" alt="${esc(typeLabel(move.type))}"></span>
+      <span class="pmdx-name"><img class="pmdx-cat" src="${categoryIcon(move.category)}" alt="${esc(catLabel)}" data-tooltip="${esc(catLabel)}"><span class="pmdx-name-text">${esc(move.name)}</span>${knows}</span>
+      <span class="pmdx-power">${move.power || "–"}</span>
+      <span class="pmdx-acc">${esc(move.accuracyText) || "–"}</span>
     </li>`;
   }
 
   #onListKeydown(event) {
-    const row = event.target.closest?.(".ad-row");
+    const row = event.target.closest?.(".pmdx-row");
     if (!row) return;
     let next = null;
     if (event.key === "ArrowDown") next = row.nextElementSibling;
@@ -867,7 +867,7 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
       return;
     } else return;
     event.preventDefault();
-    if (next?.classList.contains("ad-row")) {
+    if (next?.classList.contains("pmdx-row")) {
       next.focus();
       this.#showDetail(next.dataset.uuid);
     }
@@ -934,18 +934,18 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
     this.#selected = uuid;
     const root = this.element;
     if (!root) return;
-    for (const row of root.querySelectorAll(".ad-row")) {
+    for (const row of root.querySelectorAll(".pmdx-row")) {
       const isSelected = row.dataset.uuid === uuid;
       row.classList.toggle("selected", isSelected);
       row.setAttribute("aria-selected", String(isSelected));
     }
     const context = await this.#cardContext(uuid);
     if (this.#selected !== uuid) return;
-    const detail = root.querySelector(".ad-detail");
+    const detail = root.querySelector(".pmdx-detail");
     if (!detail) return;
     detail.innerHTML = context
       ? await renderTemplate(TEMPLATE_CARD, context)
-      : `<p class="ad-placeholder">${esc(t("NotFound"))}</p>`;
+      : `<p class="pmdx-placeholder">${esc(t("NotFound"))}</p>`;
   }
 
   #targetActor() {
@@ -971,7 +971,7 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
     const active = set.has(value);
     button.classList.toggle("active", active);
     button.setAttribute("aria-pressed", String(active));
-    button.closest(".ad-chips")?.classList.toggle("has-active", set.size > 0);
+    button.closest(".pmdx-chips")?.classList.toggle("has-active", set.size > 0);
     this.#renderList();
   }
 
@@ -984,7 +984,7 @@ export class AttackenDex extends HandlebarsApplicationMixin(ApplicationV2) {
     const key = target.dataset.sort;
     if (this.#sort.key === key) this.#sort.dir *= -1;
     else this.#sort = { key, dir: key === "power" ? -1 : 1 };
-    for (const button of this.element.querySelectorAll(".ad-colhead [data-sort]")) {
+    for (const button of this.element.querySelectorAll(".pmdx-colhead [data-sort]")) {
       const active = button.dataset.sort === this.#sort.key;
       button.classList.toggle("active", active);
       const icon = button.querySelector("i");

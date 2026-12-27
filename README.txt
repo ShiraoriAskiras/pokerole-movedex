@@ -21,7 +21,7 @@ WILD POKÉMON GENERATOR
   from the movepool), attributes and skills are set up in one click.
 - Optional extra moves from the games, random nature, gender and ability.
 - Can run automatically when tokens are dropped onto the scene.
-- Right-click the button to reroll.
+- Right-click the button to reroll. Only the parts you tick are changed.
 
 MACROS
 game.modules.get("pokerole-movedex").api  (open, .wild.configure)

@@ -125,17 +125,18 @@ function readMoves(actor) {
   });
 }
 
-function readInput(actor, extraMoves = []) {
+function readInput(actor, extraMoves = [], options = DEFAULT_OPTIONS) {
   const baseline = actor.getFlag(HOST_ID, "baseline") ?? takeBaseline(actor);
+  const current = takeBaseline(actor);
   const s = actor.system;
   const types = [s.type1, s.type2, s.hasThirdType ? s.type3 : null].filter(x => x && x !== "none");
   return {
     types,
     baseRank: baseline.rank,
     recommendedRank: s.recommendedRank,
-    attributes: foundry.utils.deepClone(baseline.attributes),
-    skills: foundry.utils.deepClone(baseline.skills),
-    social: foundry.utils.deepClone(baseline.social),
+    attributes: foundry.utils.deepClone((options.attributes ? baseline : current).attributes),
+    skills: foundry.utils.deepClone((options.skills ? baseline : current).skills),
+    social: foundry.utils.deepClone((options.social ? baseline : current).social),
     gender: baseline.gender,
     moves: readMoves(actor),
     abilities: actor.items.filter(i => i.type === "ability").map(i => ({ id: i.id, name: i.name })),
@@ -146,7 +147,7 @@ function readInput(actor, extraMoves = []) {
 
 export function buildPlanForActor(actor, options = {}) {
   const opts = { ...DEFAULT_OPTIONS, ...options };
-  return buildPlan(readInput(actor), opts, getConfig());
+  return buildPlan(readInput(actor, [], opts), opts, getConfig());
 }
 
 async function applyToActor(actor, options) {
@@ -162,7 +163,7 @@ async function applyToActor(actor, options) {
     options = { ...options, extra: "0-0" };
   }
 
-  const input = readInput(actor, extraMoves);
+  const input = readInput(actor, extraMoves, options);
   const plan = buildPlan(input, options, getConfig());
   const P = CONFIG.POKEROLE;
 
@@ -171,12 +172,22 @@ async function applyToActor(actor, options) {
     [`flags.${HOST_ID}.baseline`]: input._baseline,
     [`flags.${HOST_ID}.configured`]: { rank: plan.rank, style: plan.style }
   };
-  for (const k of P.attributes) update[`system.attributes.${k}.value`] = plan.attributes[k];
-  for (const k of P.pokemonSkills) {
-    const old = actor._source.system.skills?.[k] ?? {};
-    update[`system.skills.${k}`] = { min: 0, max: 5, ...old, value: plan.skills[k] ?? 0 };
+  const prevRank = actor.getFlag(HOST_ID, "configured")?.rank;
+  const write = (on, pts) => on && ((pts ?? 0) > 0 || (prevRank && prevRank !== plan.rank));
+  if (write(options.attributes, plan.points?.attributePoints)) {
+    for (const k of P.attributes) update[`system.attributes.${k}.value`] = plan.attributes[k];
   }
-  for (const k of P.socialAttributes) update[`system.social.${k}.value`] = plan.social[k];
+  if (write(options.skills, plan.points?.skillPoints)) {
+    for (const k of P.pokemonSkills) {
+      const old = actor._source.system.skills?.[k] ?? {};
+      update[`system.skills.${k}`] = { min: 0, max: 5, ...old, value: plan.skills[k] ?? 0 };
+    }
+  } else {
+    plan.skills = takeBaseline(actor).skills;
+  }
+  if (write(options.social, plan.points?.socialPoints)) {
+    for (const k of P.socialAttributes) update[`system.social.${k}.value`] = plan.social[k];
+  }
   if (plan.personality) update["system.personality"] = plan.personality;
   if (plan.gender) update["system.gender"] = plan.gender;
   if (plan.ability) update["system.activeAbility"] = plan.ability;

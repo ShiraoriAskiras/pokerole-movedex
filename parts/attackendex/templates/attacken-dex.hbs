@@ -1,22 +1,22 @@
-<div class="ad-layout">
+<div class="pmdx-layout">
 
-  <aside class="ad-filters" aria-label="{{localize 'ATTACKENDEX.Filters'}}">
-    <div class="ad-search">
+  <aside class="pmdx-filters" aria-label="{{localize 'ATTACKENDEX.Filters'}}">
+    <div class="pmdx-search">
       <i class="fa-solid fa-magnifying-glass" inert></i>
       <input type="search" name="text" value="{{filters.text}}" autocomplete="off"
              placeholder="{{localize 'ATTACKENDEX.SearchPlaceholder'}}"
              aria-label="{{localize 'ATTACKENDEX.SearchPlaceholder'}}">
     </div>
-    <label class="ad-check">
+    <label class="pmdx-check">
       <input type="checkbox" name="searchEffect" {{checked filters.searchEffect}}>
       {{localize "ATTACKENDEX.SearchEffect"}}
     </label>
 
     <fieldset>
       <legend>{{localize "ATTACKENDEX.Column.type"}}</legend>
-      <div class="ad-chips ad-type-chips {{#if typesActive}}has-active{{/if}}">
+      <div class="pmdx-chips pmdx-type-chips {{#if typesActive}}has-active{{/if}}">
         {{#each types}}
-        <button type="button" class="ad-chip ad-type-chip {{cls}} {{#if active}}active{{/if}}"
+        <button type="button" class="pmdx-chip pmdx-type-chip {{cls}} {{#if active}}active{{/if}}"
                 data-action="toggleType" data-value="{{key}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
           <img src="{{icon}}" alt="" inert><span>{{label}}</span>
         </button>
@@ -26,9 +26,9 @@
 
     <fieldset>
       <legend>{{localize "ATTACKENDEX.CategoryLabel"}}</legend>
-      <div class="ad-chips ad-cat-chips {{#if categoriesActive}}has-active{{/if}}">
+      <div class="pmdx-chips pmdx-cat-chips {{#if categoriesActive}}has-active{{/if}}">
         {{#each categories}}
-        <button type="button" class="ad-chip ad-cat-chip {{#if active}}active{{/if}}"
+        <button type="button" class="pmdx-chip pmdx-cat-chip {{#if active}}active{{/if}}"
                 data-action="toggleCategory" data-value="{{key}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
           <img src="{{icon}}" alt="" inert>{{label}}
         </button>
@@ -36,7 +36,7 @@
       </div>
     </fieldset>
 
-    <fieldset class="ad-fields">
+    <fieldset class="pmdx-fields">
       <label>
         <span>{{localize "ATTACKENDEX.Column.target"}}</span>
         <select name="target">
@@ -62,11 +62,11 @@
         </select>
       </label>
 
-      <div class="ad-range">
+      <div class="pmdx-range">
         <span>{{localize "ATTACKENDEX.Column.power"}}</span>
         <input type="number" name="powerMin" min="0" step="1" value="{{filters.powerMin}}"
                placeholder="{{localize 'ATTACKENDEX.Min'}}" aria-label="{{localize 'ATTACKENDEX.PowerMin'}}">
-        <span class="ad-range-sep" aria-hidden="true">{{localize "ATTACKENDEX.To"}}</span>
+        <span class="pmdx-range-sep" aria-hidden="true">{{localize "ATTACKENDEX.To"}}</span>
         <input type="number" name="powerMax" min="0" step="1" value="{{filters.powerMax}}"
                placeholder="{{localize 'ATTACKENDEX.Max'}}" aria-label="{{localize 'ATTACKENDEX.PowerMax'}}">
       </div>
@@ -82,14 +82,14 @@
       {{/if}}
     </fieldset>
 
-    <fieldset class="ad-fields">
+    <fieldset class="pmdx-fields">
       <legend>{{localize "ATTACKENDEX.Game.Title"}}</legend>
-      <label class="ad-check ad-check-inline">
+      <label class="pmdx-check pmdx-check-inline">
         <input type="checkbox" name="tmOnly" {{checked filters.tmOnly}}>
         {{localize "ATTACKENDEX.Game.TMOnly"}}
       </label>
       {{#if team.length}}
-      <label class="ad-learnable-field">
+      <label class="pmdx-learnable-field">
         <span>{{localize "ATTACKENDEX.Game.LearnableBy"}}</span>
         <select name="learnableBy">
           <option value="">{{localize "ATTACKENDEX.Any"}}</option>
@@ -103,24 +103,24 @@
     {{#if flags.length}}
     <fieldset>
       <legend>{{localize "ATTACKENDEX.Properties"}}</legend>
-      <div class="ad-chips ad-flag-chips">
+      <div class="pmdx-chips pmdx-flag-chips">
         {{#each flags}}
-        <button type="button" class="ad-chip ad-flag-chip {{#if active}}active{{/if}}"
+        <button type="button" class="pmdx-chip pmdx-flag-chip {{#if active}}active{{/if}}"
                 data-action="toggleFlag" data-value="{{key}}" aria-pressed="{{#if active}}true{{else}}false{{/if}}">
-          {{label}} <span class="ad-chip-count">{{count}}</span>
+          {{label}} <span class="pmdx-chip-count">{{count}}</span>
         </button>
         {{/each}}
       </div>
     </fieldset>
     {{/if}}
 
-    <button type="button" class="ad-reset" data-action="resetFilters">
+    <button type="button" class="pmdx-reset" data-action="resetFilters">
       <i class="fa-solid fa-rotate-left" inert></i> {{localize "ATTACKENDEX.Reset"}}
     </button>
   </aside>
 
-  <section class="ad-results">
-    <nav class="ad-tabs" role="tablist" aria-label="{{localize 'ATTACKENDEX.TeamView.Views'}}">
+  <section class="pmdx-results">
+    <nav class="pmdx-tabs" role="tablist" aria-label="{{localize 'ATTACKENDEX.TeamView.Views'}}">
       <button type="button" role="tab" data-action="switchView" data-view="all">
         <i class="fa-solid fa-list" inert></i> {{localize "ATTACKENDEX.TeamView.All"}}
       </button>
@@ -128,25 +128,25 @@
         <i class="fa-solid fa-paw" inert></i> {{localize "ATTACKENDEX.TeamView.Tab"}}
       </button>
     </nav>
-    <div class="ad-colhead" role="toolbar" aria-label="{{localize 'ATTACKENDEX.SortBy'}}">
+    <div class="pmdx-colhead" role="toolbar" aria-label="{{localize 'ATTACKENDEX.SortBy'}}">
       {{#each sortKeys}}
-      <button type="button" class="ad-col-{{key}} {{#if active}}active{{/if}}" data-action="sortBy" data-sort="{{key}}">
+      <button type="button" class="pmdx-col-{{key}} {{#if active}}active{{/if}}" data-action="sortBy" data-sort="{{key}}">
         {{label}} <i class="{{#if icon}}fa-solid {{icon}}{{/if}}" inert></i>
       </button>
       {{/each}}
     </div>
-    <ol class="ad-list" role="listbox" aria-label="{{localize 'ATTACKENDEX.Title'}}"></ol>
-    <div class="ad-team-view" hidden></div>
-    <footer class="ad-results-foot">
-      <span class="ad-count" aria-live="polite"></span>
-      <span class="ad-gamedata" aria-live="polite"></span>
-      <span class="ad-hint"><i class="fa-solid fa-hand-pointer" inert></i> {{localize "ATTACKENDEX.DragHint"}}</span>
+    <ol class="pmdx-list" role="listbox" aria-label="{{localize 'ATTACKENDEX.Title'}}"></ol>
+    <div class="pmdx-team-view" hidden></div>
+    <footer class="pmdx-results-foot">
+      <span class="pmdx-count" aria-live="polite"></span>
+      <span class="pmdx-gamedata" aria-live="polite"></span>
+      <span class="pmdx-hint"><i class="fa-solid fa-hand-pointer" inert></i> {{localize "ATTACKENDEX.DragHint"}}</span>
     </footer>
   </section>
 
-  <section class="ad-detail" aria-live="polite">
-    <div class="ad-placeholder">
-      <span class="ad-placeholder-icon"><i class="fa-solid fa-book-open" inert></i></span>
+  <section class="pmdx-detail" aria-live="polite">
+    <div class="pmdx-placeholder">
+      <span class="pmdx-placeholder-icon"><i class="fa-solid fa-book-open" inert></i></span>
       <p>{{localize "ATTACKENDEX.Placeholder"}}</p>
     </div>
   </section>
